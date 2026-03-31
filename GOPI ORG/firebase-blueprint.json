@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A product sold by Gopi Technology Limited",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product name" },
+        "description": { "type": "string", "description": "Product description" },
+        "price": { "type": "number", "description": "Product price" },
+        "imageUrl": { "type": "string", "description": "URL to product image" },
+        "category": { "type": "string", "description": "Product category (e.g., Mouse, Keyboard, Router)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" },
+        "updatedBy": { "type": "string", "description": "UID of the user who last updated the product" }
+      },
+      "required": ["name", "price", "imageUrl", "category"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the system (admin, manager, or employee)",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "role": { "type": "string", "enum": ["admin", "manager", "employee"], "description": "User role" },
+        "displayName": { "type": "string", "description": "User display name" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of users and their roles"
+    }
+  }
+}
